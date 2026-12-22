@@ -63,7 +63,7 @@ static int playMode(const char*file,bool fast,int repeat){
  uinput_user_dev d{};snprintf(d.name,UINPUT_MAX_NAME_SIZE,"AutoClicker Sequence Touch");d.id.bustype=BUS_VIRTUAL;d.id.vendor=0x1209;d.id.product=0xac01;d.id.version=1;
  d.absmin[ABS_MT_SLOT]=0;d.absmax[ABS_MT_SLOT]=0;d.absmin[ABS_MT_TRACKING_ID]=0;d.absmax[ABS_MT_TRACKING_ID]=65535;d.absmin[ABS_MT_POSITION_X]=h.minX;d.absmax[ABS_MT_POSITION_X]=h.maxX;d.absmin[ABS_MT_POSITION_Y]=h.minY;d.absmax[ABS_MT_POSITION_Y]=h.maxY;
  if(write(u,&d,sizeof(d))!=(ssize_t)sizeof(d)||ioctl(u,UI_DEV_CREATE)<0){perror("create uinput");close(u);return 5;}usleep(350000);
- for(int r=0;r<repeat;r++){uint64_t prev=0;for(size_t i=0;i<c.size();i++){uint64_t delay=fast?1000000ULL:(i?c[i].t-prev:0);if(delay)waitNs(std::min(delay,30000000000ULL));prev=c[i].t;
+ for(int r=0;r<repeat;r++){uint64_t prev=0;for(size_t i=0;i<c.size();i++){uint64_t delay=fast?1000000ULL:(i?c[i].t-prev:0);if(delay)waitNs(std::min<uint64_t>(delay,30000000000ULL));prev=c[i].t;
    sendEv(u,EV_ABS,ABS_MT_SLOT,0);sendEv(u,EV_ABS,ABS_MT_TRACKING_ID,(int)(i%60000)+1);sendEv(u,EV_ABS,ABS_MT_POSITION_X,c[i].x);sendEv(u,EV_ABS,ABS_MT_POSITION_Y,c[i].y);sendEv(u,EV_KEY,BTN_TOUCH,1);sendEv(u,EV_KEY,BTN_TOOL_FINGER,1);syn(u);waitNs(1500000ULL);
    sendEv(u,EV_ABS,ABS_MT_TRACKING_ID,-1);sendEv(u,EV_KEY,BTN_TOUCH,0);sendEv(u,EV_KEY,BTN_TOOL_FINGER,0);syn(u);
   }}
