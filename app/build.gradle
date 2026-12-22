@@ -25,4 +25,6 @@ tasks.register('copyTouchseqAssets') {
   }
  }
 }
-tasks.named('mergeDebugAssets').configure { dependsOn 'copyTouchseqAssets' }
+tasks.configureEach { task ->
+ if (task.name == 'mergeDebugAssets') task.dependsOn 'copyTouchseqAssets'
+}
