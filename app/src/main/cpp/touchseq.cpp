@@ -6,6 +6,7 @@
 #include <poll.h>
 #include <dirent.h>
 #include <time.h>
+#include <errno.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
